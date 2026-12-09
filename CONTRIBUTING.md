@@ -2,6 +2,12 @@
 
 Thanks for helping keep the Summer 2027 internship list useful and current.
 
+## Submit a role without writing code
+
+You do not need to edit JSON, know an ATS, or open a pull request to share a role. Use the [new internship form](https://github.com/Manti-techtalk/Summer2027-Internships/issues/new?template=new-internship.yml) and paste the employer's official public job URL. Company, title, location, season, and deadline are helpful but optional.
+
+The maintainer or enrichment process will verify the posting, detect its ATS, and fill in the published metadata. Please do not guess fields or include private application links.
+
 ## Contribution flow
 
 1. Fork this repository on GitHub.
@@ -34,6 +40,7 @@ Do not push directly to `main`. Direct pushes are disabled for the canonical rep
 
 - Use the employer's public job posting as the source of truth.
 - Include the direct application URL, not a tracking link or a private URL.
+- A URL-only issue submission is a valid contribution; enrichment happens before publication.
 - Do not add credentials, tokens, personal information, email addresses, or private job-board data.
 - Do not copy an existing listing. Keep one canonical entry per posting URL.
 - Mark a role closed by opening an issue with the posting URL rather than deleting history in a pull request.
@@ -41,7 +48,7 @@ Do not push directly to `main`. Direct pushes are disabled for the canonical rep
 
 ## Generated data
 
-`data/internships.json` and the README tables are generated publication artifacts. Maintainers may regenerate them from Flow after review. Contributions that change the source data should include enough information for the maintainer to reproduce the change.
+`data/internships.json` and the README tables are generated publication artifacts. Maintainers may regenerate them from Flow after review. The [data contract](data/README.md) describes the small contributor input and the richer published record. Contributions that change the source data should include enough information for the maintainer to reproduce the change.
 
 ## Pull requests
 

@@ -14,6 +14,20 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "internships.json"
 REQUIRED_JOB_KEYS = {"company", "title", "location", "field", "url", "flow_supported", "posted"}
+OPTIONAL_ENUMS = {
+    "remote_status": {"onsite", "hybrid", "remote", "unknown"},
+    "internship_type": {"summer", "fall", "spring", "co_op", "new_grad", "year_round", "unknown"},
+    "company_type": {
+        "startup",
+        "small_business",
+        "nonprofit",
+        "public_company",
+        "government",
+        "university",
+        "unknown",
+    },
+}
+OPTIONAL_DATE_FIELDS = {"posted_at", "last_verified_at", "application_deadline"}
 SECRET_MARKERS = (
     "-----begin private key-----",
     "ghp_",
@@ -87,6 +101,27 @@ def validate() -> int:
             datetime.fromisoformat(job["posted"].replace("Z", "+00:00"))
         except ValueError:
             fail(f"jobs[{index}].posted is not an ISO timestamp")
+
+        for key, allowed in OPTIONAL_ENUMS.items():
+            if key in job and (not isinstance(job[key], str) or job[key] not in allowed):
+                fail(f"jobs[{index}].{key} must be one of: {sorted(allowed)}")
+
+        if "role_category" in job and (
+            not isinstance(job["role_category"], str) or not job["role_category"].strip()
+        ):
+            fail(f"jobs[{index}].role_category must be a non-empty string")
+
+        if "ats" in job and (not isinstance(job["ats"], str) or not job["ats"].strip()):
+            fail(f"jobs[{index}].ats must be a non-empty string")
+
+        for key in OPTIONAL_DATE_FIELDS:
+            if key in job and job[key] is not None:
+                if not isinstance(job[key], str):
+                    fail(f"jobs[{index}].{key} must be an ISO date, timestamp, or null")
+                try:
+                    datetime.fromisoformat(job[key].replace("Z", "+00:00"))
+                except ValueError:
+                    fail(f"jobs[{index}].{key} is not an ISO date or timestamp")
 
         serialized = json.dumps(job, ensure_ascii=True).lower()
         for marker in SECRET_MARKERS:
