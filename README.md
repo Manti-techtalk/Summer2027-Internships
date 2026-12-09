@@ -1,12 +1,48 @@
-# Summer 2027 Internships
+# Summer 2027 Software, AI, Data & Engineering Internships
 
-Open US internships, refreshed daily from the job database behind [Flow](https://flow.autonlabs.co).
+![Summer 2027 Internships](assets/social-preview.png)
+
+Open US internships for software engineering, AI/ML, data science, robotics, cybersecurity, and other technical students. The list is refreshed daily from the job database behind [Flow](https://flow.autonlabs.co).
+
+**[Browse the live Flow job search](https://flow.autonlabs.co/?utm_source=github&utm_medium=readme&utm_campaign=summer_2027_internships)** | **[Software](#software)** | **[Data and AI](#data-and-ai)** | **[Engineering](#engineering)** | **[Remote and startup roles](https://flow.autonlabs.co/?utm_source=github&utm_medium=readme&utm_campaign=summer_2027_internships)**
 
 <img src="assets/apply-with-flow.svg" alt="Apply with Flow" width="120" height="28"> lets Flow fill the application in for you. It shows where Flow can apply. <img src="assets/apply-direct.svg" alt="Direct" width="120" height="28"> opens the employer's own application.
 
 _Last updated 2026-12-09 22:50 UTC. 313 open roles._
 
-Closed job, or one we missed? Open an issue with the link.
+Flow-supported roles show **Apply with Flow**. All other roles open the employer's own application. Every listing should point to the official public posting.
+
+Closed job, duplicate, or one we missed? [Open an issue](https://github.com/Manti-techtalk/Summer2027-Internships/issues/new/choose) with the official posting link.
+
+## About this list
+
+This is a public, US-focused list of Summer 2027 internships. It includes software, data, AI/ML, engineering, robotics, security, finance, health, business, and other internship tracks. Roles are grouped by field and refreshed as the underlying job data changes.
+
+## Frequently asked questions
+
+<details>
+<summary>How often is the list updated?</summary>
+
+The published snapshot is refreshed daily. Always open the employer link before applying because companies can close roles between updates.
+</details>
+
+<details>
+<summary>Can I apply directly?</summary>
+
+Yes. The **Direct** button opens the employer's application. **Apply with Flow** opens Flow when that application is supported.
+</details>
+
+<details>
+<summary>How can I report a stale or incorrect role?</summary>
+
+Use the [closed or incorrect role issue form](https://github.com/Manti-techtalk/Summer2027-Internships/issues/new?template=closed-or-incorrect-role.yml). Please include the official job URL and do not include personal information or credentials.
+</details>
+
+<details>
+<summary>How can I contribute?</summary>
+
+Fork the repository, create a branch, and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full procedure.
+</details>
 
 ## New today
 
