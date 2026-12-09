@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="32" viewBox="0 0 150 32" role="img" aria-label="Apply with Flow">
+  <title>Apply with Flow</title>
+  <rect x="0.5" y="0.5" width="149" height="31" rx="8" fill="#1F7A4D" stroke="#3FB27A"/>
+  <text x="68" y="20.5" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Apply with Flow</text>
+  <path d="M129 11.5h7.5V19M136.5 11.5l-8 8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
