@@ -1,0 +1,27 @@
+name: Closed or incorrect role
+description: Report a stale, closed, duplicated, or incorrectly categorized listing.
+title: "Role correction: "
+labels:
+  - data-quality
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Official job URL
+      description: Use the employer's public posting URL.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      placeholder: The role is closed, duplicated, or categorized incorrectly.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have not included private applicant data, credentials, or tokens.
+          required: true
