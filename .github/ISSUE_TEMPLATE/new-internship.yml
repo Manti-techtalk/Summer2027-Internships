@@ -1,0 +1,55 @@
+name: Submit a new internship
+description: Share a public internship link. No code or ATS knowledge required.
+title: "[New internship] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing a role. The official public posting URL is all we need to start.
+        We will verify the role and fill in the remaining details before publishing it.
+
+  - type: input
+    id: url
+    attributes:
+      label: Official job URL
+      description: Paste the employer's public application or job posting link.
+      placeholder: https://careers.example.com/jobs/123
+    validations:
+      required: true
+
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      description: Optional. Leave blank if you are not sure.
+      placeholder: Example Labs
+
+  - type: input
+    id: title
+    attributes:
+      label: Job title
+      description: Optional. Leave blank if you are not sure.
+      placeholder: Software Engineering Intern
+
+  - type: input
+    id: location
+    attributes:
+      label: Location or remote status
+      description: Optional. Examples include New York, NY, Hybrid, or Remote.
+      placeholder: Remote in the United States
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional. Share a deadline, season, or anything useful from the posting.
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Before submitting
+      options:
+        - label: This is a public employer or university job posting, not a private or referral link.
+          required: true
+        - label: I have not included personal information, credentials, or access codes.
+          required: true

@@ -14,6 +14,8 @@ Flow-supported roles show **Apply with Flow**. All other roles open the employer
 
 Closed job, duplicate, or one we missed? [Open an issue](https://github.com/Manti-techtalk/Summer2027-Internships/issues/new/choose) with the official posting link.
 
+Have a public internship to add? [Submit the job link](https://github.com/Manti-techtalk/Summer2027-Internships/issues/new?template=new-internship.yml). No code or ATS knowledge required.
+
 ## About this list
 
 This is a public, US-focused list of Summer 2027 internships. It includes software, data, AI/ML, engineering, robotics, security, finance, health, business, and other internship tracks. Roles are grouped by field and refreshed as the underlying job data changes.
@@ -41,7 +43,7 @@ Use the [closed or incorrect role issue form](https://github.com/Manti-techtalk/
 <details>
 <summary>How can I contribute?</summary>
 
-Fork the repository, create a branch, and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full procedure.
+The easiest way is to [submit the official job link](https://github.com/Manti-techtalk/Summer2027-Internships/issues/new?template=new-internship.yml). You can also fork the repository and open a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md) for both options.
 </details>
 
 ## New today
