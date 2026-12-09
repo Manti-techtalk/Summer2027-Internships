@@ -10,7 +10,9 @@ Use the [new internship issue form](https://github.com/Manti-techtalk/Summer2027
 
 ## Published record
 
-`data/internships.json` is the canonical public snapshot. The README, CSV export, and RSS feed should be generated from it rather than maintained separately.
+`data/internships.json` is the canonical public snapshot. `data/internships.csv`, `data/internships.rss`, and the README are generated outputs and should not be edited by hand.
+
+The scheduled updater reads Flow's cached public export at `https://api.autonlabs.co/jobs/public/internships/`. That endpoint performs the database-side active internship and supported-ATS selection before the repository applies its final freshness, canonical-URL, and deduplication checks.
 
 The existing required fields remain stable for compatibility:
 

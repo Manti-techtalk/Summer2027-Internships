@@ -1,0 +1,46 @@
+name: Update internship data
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull, normalize, and render internship data
+        run: python scripts/update_internships.py
+
+      - name: Validate generated data
+        run: |
+          python scripts/validate_internships.py
+          git diff --check
+
+      - name: Open update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "Update internship data"
+          branch: automated/internship-update
+          delete-branch: true
+          title: "Update Summer 2027 internship data"
+          body: |
+            Automated refresh from Flow's public jobs API.
+
+            This update removes closed, stale, and duplicate postings, then rebuilds the JSON, CSV, RSS, and README outputs.
+
+            Validation must pass before merge.
+          labels: automated update
