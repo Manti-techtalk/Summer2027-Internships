@@ -20,9 +20,12 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 
 ROOT = Path(__file__).resolve().parents[1]
 API_URL = os.getenv("FLOW_API_URL", "https://api.autonlabs.co/jobs/public/internships/")
+FALLBACK_API_URL = os.getenv("FLOW_FALLBACK_API_URL", "https://api.autonlabs.co/jobs/search/")
 API_TOKEN = os.getenv("FLOW_API_TOKEN", "")
 PAGE_SIZE = 56
 MAX_PAGES = int(os.getenv("FLOW_MAX_PAGES", "200"))
+FALLBACK_MAX_PAGES = int(os.getenv("FLOW_FALLBACK_MAX_PAGES", "10"))
+REQUEST_TIMEOUT_SECONDS = int(os.getenv("FLOW_REQUEST_TIMEOUT_SECONDS", "45"))
 STALE_AFTER_DAYS = int(os.getenv("STALE_AFTER_DAYS", "120"))
 MIN_JOBS = int(os.getenv("MIN_JOBS", "50"))
 SEARCH_TERM = os.getenv("FLOW_SEARCH_TERM", "intern")
@@ -154,7 +157,7 @@ def fetch_json(url: str) -> dict:
     if API_TOKEN:
         headers["Authorization"] = f"Bearer {API_TOKEN}"
     try:
-        with urlopen(Request(url, headers=headers), timeout=45) as response:
+        with urlopen(Request(url, headers=headers), timeout=REQUEST_TIMEOUT_SECONDS) as response:
             payload = json.load(response)
     except HTTPError as exc:
         raise UpdateError(f"Flow API returned HTTP {exc.code}") from None
@@ -165,14 +168,14 @@ def fetch_json(url: str) -> dict:
     return payload
 
 
-def fetch_jobs() -> list[dict]:
+def paginated_jobs(api_url: str, *, max_pages: int = MAX_PAGES) -> list[dict]:
     jobs: list[dict] = []
-    if API_URL.endswith("/public/internships/"):
-        next_url = API_URL
+    if api_url.endswith("/public/internships/"):
+        next_url = api_url
     else:
-        next_url = f"{API_URL}?q={SEARCH_TERM}&ordering=newest&page_size={PAGE_SIZE}"
+        next_url = f"{api_url}?q={SEARCH_TERM}&ordering=newest&page_size={PAGE_SIZE}"
     visited: set[str] = set()
-    for _ in range(MAX_PAGES):
+    for _ in range(max_pages):
         if not next_url or next_url in visited:
             break
         visited.add(next_url)
@@ -180,6 +183,26 @@ def fetch_jobs() -> list[dict]:
         jobs.extend(item for item in payload["results"] if isinstance(item, dict))
         next_url = payload.get("next")
     return jobs
+
+
+def fetch_jobs() -> list[dict]:
+    try:
+        return paginated_jobs(API_URL)
+    except UpdateError as primary_error:
+        if not FALLBACK_API_URL or FALLBACK_API_URL == API_URL:
+            raise
+        print(
+            f"WARNING: primary Flow internship feed failed ({primary_error}); "
+            f"falling back to {FALLBACK_API_URL}",
+            file=sys.stderr,
+        )
+        try:
+            return paginated_jobs(FALLBACK_API_URL, max_pages=FALLBACK_MAX_PAGES)
+        except UpdateError as fallback_error:
+            raise UpdateError(
+                f"primary internship feed failed ({primary_error}); "
+                f"fallback jobs feed failed ({fallback_error})"
+            ) from None
 
 
 def normalize_jobs(raw_jobs: list[dict], *, now: datetime) -> list[dict]:
