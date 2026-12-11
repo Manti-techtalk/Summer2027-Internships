@@ -288,11 +288,22 @@ def render_readme(jobs: list[dict], *, now: datetime) -> str:
     for heading, group in groups:
         if not group:
             continue
-        lines += [f"## {heading}", "", "| Company | Role | Location | ATS | Apply | Age |", "| --- | --- | --- | --- | --- | ---: |"]
+        lines += [f"## {heading}", "", "| Company | Role | Location | Apply | Age |", "| --- | --- | --- | --- | ---: |"]
         for job in group:
-            apply = f"[Apply with Flow]({job['flow_url']})<br>[Direct]({job['url']})" if job["flow_supported"] else f"[Direct]({job['url']})"
+            if job["flow_supported"]:
+                apply = (
+                    f'<a href="{job["flow_url"]}"><img src="assets/apply-with-flow.svg" '
+                    'alt="Apply with Flow" width="120" height="28"></a><br>'
+                    f'<a href="{job["url"]}"><img src="assets/apply-direct.svg" '
+                    'alt="Apply directly" width="120" height="28"></a>'
+                )
+            else:
+                apply = (
+                    f'<a href="{job["url"]}"><img src="assets/apply-direct.svg" '
+                    'alt="Apply directly" width="120" height="28"></a>'
+                )
             lines.append(
-                f"| {markdown_cell(job['company'])} | {markdown_cell(job['title'])} | {markdown_cell(job['location'])} | {markdown_cell(job['ats'])} | {apply} | {age_label(job['posted'], now)} |"
+                f"| {markdown_cell(job['company'])} | {markdown_cell(job['title'])} | {markdown_cell(job['location'])} | {apply} | {age_label(job['posted'], now)} |"
             )
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
