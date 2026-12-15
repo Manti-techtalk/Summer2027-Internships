@@ -37,7 +37,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      # The API builds the list on the first request after its cache expires, which can be slow.
+      - name: Wake the listing
+        run: |
+          curl -sS -o /dev/null --max-time 110 --retry 3 --retry-delay 30 --retry-all-errors \
+            https://api.autonlabs.co/jobs/public/internships/ || true
+
       - name: Pull, normalize, and render internship data
+        env:
+          FLOW_REQUEST_TIMEOUT_SECONDS: "90"
         run: python scripts/update_internships.py
 
       - name: Validate generated data
